@@ -5,235 +5,123 @@ Um cozy game / simulação criativa 2D para estudantes e jogadores casuais que g
 ## Ideia inicial do jogo (GDD)
 O jogador administra um pequeno ateliê de lanternas de papel. Ele recebe encomendas, escolhe o formato (redondo, cilíndrico ou quadrado), personaliza com cor (vermelho, amarelo, azul, verde ou rosa) e estampa (flores, estrelas ou lua), e entrega para ganhar moedas. Meta final: concluir 10 pedidos e acumular 200 moedas para que o Festival das Luzes aconteça.
 
+## ✅ Desenvolvimento concluído
 
-## 🛠️ Estrutura do projeto
+### Estrutura e interface
 
-O projeto utiliza uma única cena principal, com diferentes painéis de interface que são ativados e desativados conforme a interação do jogador.
+- Criação do projeto e configuração inicial da Unity.
 
-A interface é construída utilizando Canvas e elementos de UI da Unity.
+- Organização da interface utilizando Canvas.
 
-Principais painéis:
+- Configuração do Canvas Scaler para diferentes resoluções.
 
-- `Painel_MenuInicial`
+- Implementação da estrutura de painéis em uma única cena.
 
-- `Painel_Instrucoes`
+### Menu inicial
 
-- `Painel_HUD_Superior`
+- Criação do painel do menu inicial.
 
-- `Painel_Atelie`
+- Adição do background e banner do título.
 
-- `Painel_Bancada`
+- Configuração dos botões:
 
-- `Painel_Festival`
+  - Jogar;
 
-## ✅ O que já foi desenvolvido
+  - Instruções;
 
-### Interface e navegação
+  - Sair.
 
-- [x] Estrutura inicial do Canvas.
+- Implementação dos métodos para abrir o jogo, exibir as instruções e sair.
 
-- [x] Configuração do Canvas Scaler para diferentes resoluções.
+- Testes de funcionamento dos botões.
 
-- [x] Criação dos painéis principais.
+### Painel de instruções
 
-- [x] Estrutura do menu inicial.
+- Criação da janela de instruções.
 
-- [x] Estrutura do painel de instruções.
+- Adição das três etapas ilustradas:
 
-- [x] Estrutura do HUD.
+  1. Ver o pedido;
 
-- [x] Estrutura do painel do ateliê.
+  2. Montar a lanterna;
 
-- [x] Estrutura do painel da bancada.
+  3. Entregar o pedido.
 
-### Sistema de personalização das lanternas
+- Configuração dos títulos e descrições.
 
-A bancada possui três categorias de personalização:
+- Adição de fundo com céu rosa e moldura decorativa.
 
-**Formatos:**
+- Configuração do botão para fechar as instruções.
 
-- Redondo.
+- Testes de visualização e funcionamento na aba Game.
 
-- Cilíndrico.
+### Bancada de personalização
 
-- Quadrado.
+- Criação das áreas de personalização de lanternas.
 
-**Cores:**
+- Organização das opções de formatos, cores e estampas.
 
-- Vermelho.
+- Implementação dos efeitos de seleção ao passar o mouse.
 
-- Amarelo.
+- Configuração das opções de cores.
 
-- Azul.
+- Implementação da aplicação de estampas nas lanternas.
 
-- Verde.
+- Ajustes para limitar as estampas aos formatos das lanternas.
 
-- Rosa.
+## 🚧 Próximas etapas
 
-**Estampas:**
+### 1. Painel do Ateliê
 
-- Flores.
+- Configurar a apresentação do ateliê.
 
-- Estrelas.
+- Organizar a área de atendimento ao cliente.
 
-- Lua.
+- Integrar a visualização dos pedidos.
 
-Também foram desenvolvidos:
+- Configurar a navegação até a bancada de personalização.
 
-- [x] Painéis de seleção com interação por mouse.
+### 2. HUD Superior
 
-- [x] Efeito de destaque ao passar o mouse sobre as categorias.
+- Implementar o contador de moedas.
 
-- [x] Destaque visual dos botões selecionados.
+- Implementar o acompanhamento da quantidade de pedidos concluídos.
 
-- [x] Troca de formato da lanterna.
+- Configurar os elementos de interface durante o jogo.
 
-- [x] Troca de cor da lanterna.
+### 3. Sistema de pedidos
 
-- [x] Criação de máscaras individuais para cada formato.
+- Implementar a geração e apresentação dos pedidos.
 
-- [x] Limitação visual das estampas pelas máscaras.
+- Integrar as solicitações dos clientes às opções de personalização.
 
-- [x] Repetição das estampas em blocos utilizando Image Type Tiled.
+- Verificar se a lanterna produzida corresponde ao pedido.
 
-- [x] Preparação do sistema de troca dinâmica de estampas.
+### 4. Sistema de recompensas
 
-### Scripts principais
+- Implementar a entrega das lanternas.
 
-**PreviewLanterna.cs**
+- Adicionar moedas ao concluir pedidos corretamente.
 
-- Controla a visualização das lanternas.
+- Atualizar os contadores da interface.
 
-- Atualiza o formato selecionado.
+### 5. Painel do Festival
 
-- Atualiza a cor.
+- Desenvolver a apresentação do Festival das Luzes.
 
-- Atualiza as estampas nas três imagens de preview.
+- Implementar os requisitos necessários para desbloquear o festival.
 
-**SelecaoLanterna.cs**
-
-- Controla a seleção entre os três formatos.
-
-- Atualiza o destaque visual dos botões.
-
-- Chama o método de atualização do preview.
-
-**SelecaoTinta.cs**
-
-- Controla a seleção das cores.
-
-**SelecaoPadrao.cs**
-
-- Controla a seleção das estampas.
-
-- Atualiza o destaque visual dos botões.
-
-- Envia a estampa escolhida para o PreviewLanterna.
-
-**HoverLanternas.cs e HoverPainelLanternas.cs**
-
-- Controlam a interação de mouse e a exibição dos painéis de seleção.
-
-## ⚠️ Problema pendente
-
-### Troca dinâmica de estampas e formatos
-
-Durante a implementação da troca dinâmica de estampas, surgiu um problema no preview das lanternas.
-
-Comportamento observado:
-
-- As lanternas estavam aparecendo corretamente antes das alterações.
-
-- As três máscaras foram configuradas e estavam funcionando individualmente.
-
-- As estampas estavam repetindo corretamente dentro das máscaras.
-
-- Após a implementação da troca dinâmica, as lanternas deixaram de aparecer normalmente no Play Mode.
-
-- Ao ativar manualmente a lanterna redonda na Hierarchy, ela voltou a aparecer.
-
-- Ao trocar o formato, a lanterna continuou aparecendo em alguns testes, mas a estampa desapareceu.
-
-Não foram encontrados erros vermelhos no Console durante as últimas verificações.
-
-**Atenção:** a troca dinâmica de estampas ainda precisa ser testada e corrigida. Não considerar esse sistema finalizado.
-
-### Último ponto de desenvolvimento
-
-A equipe deve verificar:
-
-1. Se a Hierarchy está organizada corretamente, com cada estampa dentro da sua respectiva máscara e cada máscara dentro da imagem da lanterna.
-
-2. Se as referências de Image no componente PreviewLanterna estão corretas.
-
-3. Se o campo Preview Lanterna do componente SelecaoPadrao está conectado ao objeto Area_PreVisualizacao.
-
-4. Se os objetos das lanternas estão sendo ativados e desativados corretamente.
-
-5. Se a troca de formato está preservando a estampa selecionada.
-
-É importante testar cada formato individualmente antes de continuar implementando novas funcionalidades.
-
-## 📌 Próximas etapas do desenvolvimento
-
-### 1. Finalizar a personalização das lanternas
-
-- [ ] Corrigir o problema de desaparecimento das estampas.
-
-- [ ] Garantir que a troca de formato funcione corretamente.
-
-- [ ] Garantir que a estampa escolhida permaneça ao trocar o formato.
-
-- [ ] Testar todas as combinações de formato, cor e estampa.
-
-### 2. Sistema de pedidos
-
-- [ ] Implementar os pedidos dos clientes.
-
-- [ ] Exibir as características da lanterna solicitada.
-
-- [ ] Comparar a lanterna produzida com o pedido.
-
-- [ ] Implementar a confirmação da entrega.
-
-### 3. Sistema de clientes
-
-- [ ] Implementar a entrada e saída dos clientes.
-
-- [ ] Configurar a apresentação dos pedidos.
-
-- [ ] Implementar as expressões e reações dos NPCs.
-
-### 4. Economia e progressão
-
-- [ ] Implementar o sistema de moedas.
-
-- [ ] Adicionar recompensa por pedidos corretos.
-
-- [ ] Atualizar o contador de pedidos no HUD.
-
-- [ ] Implementar o requisito de 10 pedidos e 200 moedas para liberar o Festival.
-
-### 5. Festival das Luzes
-
-- [ ] Implementar a condição de desbloqueio.
-
-- [ ] Criar a transição para o painel do Festival.
-
-- [ ] Desenvolver a apresentação final do jogo.
+- Criar a apresentação de conclusão do jogo.
 
 ### 6. Testes e finalização
 
-- [ ] Testar a navegação entre os painéis.
+- Testar a integração entre todos os painéis.
 
-- [ ] Testar os sistemas de personalização e pedidos.
+- Corrigir possíveis erros de funcionamento.
 
-- [ ] Corrigir bugs encontrados.
+- Ajustar elementos visuais e posicionamentos.
 
-- [ ] Revisar a interface e os elementos visuais.
-
-- [ ] Realizar testes gerais do jogo
-
+- Realizar testes completos do fluxo de jogo.
 
 ## Integrantes do grupo
 - [Raquel Aires](https://github.com/RaquelAires)
